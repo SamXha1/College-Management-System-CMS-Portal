@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-md">
+    <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Department Information Form</h1>
+
+    <form class="space-y-6">
+      <div>
+        <label class="block font-medium text-gray-700">Department Name</label>
+        <input type="text" placeholder="Computer Science and Engineering" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div>
+        <label class="block font-medium text-gray-700">Department Code / Abbreviation</label>
+        <input type="text" placeholder="CSE / ME / EE" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div>
+        <label class="block font-medium text-gray-700">Vision</label>
+        <textarea rows="3" placeholder="Enter department vision..." class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label class="block font-medium text-gray-700">Mission</label>
+        <textarea rows="3" placeholder="Enter department mission..." class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+      </div>
+
+      <div>
+        <label class="block font-medium text-gray-700">Head of Department (HOD)</label>
+        <input type="text" placeholder="Dr. Anil Warbhe" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-medium text-gray-700">HOD Contact Email</label>
+          <input type="email" placeholder="hod@example.edu" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700">Contact Number</label>
+          <input type="tel" placeholder="+91 9876543210" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-medium text-gray-700">Establishment Year</label>
+          <input type="number" placeholder="2004" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700">No. of Faculty Members</label>
+          <input type="number" placeholder="9" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-center gap-4 mt-8">
+        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md">
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

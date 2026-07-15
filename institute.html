@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Institute List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+  <div class="max-w-6xl mx-auto bg-white p-6 rounded-xl shadow">
+    <!-- Header -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+  <h1 class="text-2xl font-bold text-gray-700">Institute List</h1>
+  
+  <div class="flex flex-col sm:flex-row items-center gap-3">
+    <!-- Search Input -->
+    <input type="text" placeholder="Search Institute..." class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+
+    <!-- Add Institute Button -->
+    <a href="manage_institute.html">
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">+ Add Institute</button>
+    </a>
+  </div>
+</div>
+
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-blue-50">
+          <tr>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">#</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Institute Name</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Code</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Location</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">1</td>
+            <td class="px-4 py-2">Nagpur Institute of Tech</td>
+            <td class="px-4 py-2">NIT001</td>
+            <td class="px-4 py-2">fetri</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+           <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">2</td>
+            <td class="px-4 py-2">Gurunanak Institute of Tech</td>
+            <td class="px-4 py-2">GIT001</td>
+            <td class="px-4 py-2">borgoan</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+           <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">3</td>
+            <td class="px-4 py-2">SBjain Institute of Tech</td>
+            <td class="px-4 py-2">SIT001</td>
+            <td class="px-4 py-2">yerla</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

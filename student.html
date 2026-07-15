@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-bold mb-6 text-center">Student Management</h2>
+
+    <!-- Form Section -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <!-- Department -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Department</label>
+        <select id="studentDepartment" class="w-full mt-1 border px-3 py-2 rounded">
+          <option disabled selected value="">Select Department</option>
+          <option>Computer Science</option>
+          <option>Information Technology</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+        </select>
+      </div>
+
+      <!-- Program -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Program</label>
+        <select id="studentProgram" class="w-full mt-1 border px-3 py-2 rounded">
+          <option disabled selected value="">Select Program</option>
+          <option>B.Tech</option>
+          <option>B.Sc</option>
+          <option>M.Tech</option>
+        </select>
+      </div>
+
+      <!-- Semester -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Semester</label>
+        <select id="studentSemester" class="w-full mt-1 border px-3 py-2 rounded">
+          <option disabled selected value="">Select Semester</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+          <option>7</option>
+          <option>8</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Student ID & Name in Same Line -->
+    <div class="flex gap-4 mb-4">
+      <div class="w-1/2">
+        <label class="block text-sm font-medium text-gray-700">Student ID</label>
+        <input id="studentId" type="text" class="w-full mt-1 border px-3 py-2 rounded" placeholder="Enter Student ID">
+      </div>
+      <div class="w-1/2">
+        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input id="studentName" type="text" class="w-full mt-1 border px-3 py-2 rounded" placeholder="Enter Full Name">
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex gap-4 mb-6">
+      <button id="addBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded">Add</button>
+      <button id="updateBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded">Update</button>
+      <button id="searchBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded">Search</button>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white border border-gray-200">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="px-4 py-2 border text-left">Student ID</th>
+            <th class="px-4 py-2 border text-left">Full Name</th>
+            <th class="px-4 py-2 border text-left">Department</th>
+            <th class="px-4 py-2 border text-left">Program</th>
+            <th class="px-4 py-2 border text-left">Semester</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable">
+          <!-- Dynamic rows will be inserted here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const studentId = document.getElementById('studentId');
+    const studentName = document.getElementById('studentName');
+    const studentDepartment = document.getElementById('studentDepartment');
+    const studentProgram = document.getElementById('studentProgram');
+    const studentSemester = document.getElementById('studentSemester');
+    const studentTable = document.getElementById('studentTable');
+    const addBtn = document.getElementById('addBtn');
+    const updateBtn = document.getElementById('updateBtn');
+    const searchBtn = document.getElementById('searchBtn');
+
+    let selectedRow = null;
+
+    addBtn.addEventListener('click', () => {
+      if (!validateForm()) return;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td class="px-4 py-2 border">${studentId.value}</td>
+        <td class="px-4 py-2 border">${studentName.value}</td>
+        <td class="px-4 py-2 border">${studentDepartment.value}</td>
+        <td class="px-4 py-2 border">${studentProgram.value}</td>
+        <td class="px-4 py-2 border">${studentSemester.value}</td>
+      `;
+      row.addEventListener('click', () => selectRow(row));
+      studentTable.appendChild(row);
+      clearForm();
+    });
+
+    updateBtn.addEventListener('click', () => {
+      if (!selectedRow) {
+        alert('Please select a row to update.');
+        return;
+      }
+      if (!validateForm()) return;
+
+      const cells = selectedRow.querySelectorAll('td');
+      cells[0].innerText = studentId.value;
+      cells[1].innerText = studentName.value;
+      cells[2].innerText = studentDepartment.value;
+      cells[3].innerText = studentProgram.value;
+      cells[4].innerText = studentSemester.value;
+      alert('Student updated!');
+      clearForm();
+      selectedRow = null;
+    });
+
+    searchBtn.addEventListener('click', () => {
+      const rows = studentTable.querySelectorAll('tr');
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        const match =
+          (!studentId.value || cells[0].innerText.includes(studentId.value)) &&
+          (!studentName.value || cells[1].innerText.toLowerCase().includes(studentName.value.toLowerCase())) &&
+          (!studentDepartment.value || cells[2].innerText === studentDepartment.value) &&
+          (!studentProgram.value || cells[3].innerText === studentProgram.value) &&
+          (!studentSemester.value || cells[4].innerText === studentSemester.value);
+        row.style.display = match ? '' : 'none';
+      });
+    });
+
+    function selectRow(row) {
+      const cells = row.querySelectorAll('td');
+      studentId.value = cells[0].innerText;
+      studentName.value = cells[1].innerText;
+      studentDepartment.value = cells[2].innerText;
+      studentProgram.value = cells[3].innerText;
+      studentSemester.value = cells[4].innerText;
+      selectedRow = row;
+    }
+
+    function clearForm() {
+      studentId.value = '';
+      studentName.value = '';
+      studentDepartment.value = '';
+      studentProgram.value = '';
+      studentSemester.value = '';
+    }
+
+    function validateForm() {
+      return studentId.value && studentName.value && studentDepartment.value && studentProgram.value && studentSemester.value;
+    }
+  </script>
+</body>
+</html>

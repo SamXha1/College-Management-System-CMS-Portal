@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .sidebar-btn {
+      @apply w-full text-left bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-white transition-all duration-200 transform hover:scale-[1.02] shadow-sm;
+    }
+    .icon {
+      @apply w-5 h-5;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-72 bg-blue-600/90 backdrop-blur-md text-white p-6 shadow-2xl flex flex-col rounded-r-3xl">
+    <h2 class="text-3xl font-bold text-center mb-6 tracking-wide flex items-center justify-center gap-2">
+      <i data-lucide="book" class="w-6 h-6"></i> College Panel
+    </h2>
+
+    <nav class="flex flex-col space-y-3">
+      <button onclick="loadPage('institute.html')" class="sidebar-btn">
+        <span class="flex items-center gap-4">
+          <i data-lucide="school" class="icon"></i>
+          <span>Institute</span>
+        </span>
+      </button>
+
+      <button onclick="loadPage('department.html')" class="sidebar-btn mt-3">
+        <span class="flex items-center gap-4">
+          <i data-lucide="building-2" class="icon"></i>
+          <span>Department</span>
+        </span>
+      </button>
+
+      <button onclick="loadPage('program.html')" class="sidebar-btn">
+        <span class="flex items-center gap-4">
+          <i data-lucide="book-open-check" class="icon"></i>
+          <span>Program</span>
+        </span>
+      </button>
+
+      <button onclick="loadPage('student.html')" class="sidebar-btn">
+        <span class="flex items-center gap-4">
+          <i data-lucide="user-round" class="icon"></i>
+          <span>Student</span>
+        </span>
+      </button>
+
+      <button onclick="loadPage('syllabus.html')" class="sidebar-btn">
+        <span class="flex items-center gap-4">
+          <i data-lucide="file-text" class="icon"></i>
+          <span>Syllabus</span>
+        </span>
+      </button>
+
+      <button onclick="loadPage('course.html')" class="sidebar-btn">
+        <span class="flex items-center gap-4">
+          <i data-lucide="layout-grid" class="icon"></i>
+          <span>course</span>
+        </span>
+      </button>
+    </nav>
+
+    <footer class="mt-auto text-sm text-blue-200 border-t border-blue-400 pt-4 text-center">
+      © 2025 College CMS
+    </footer>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8">
+    <div class="bg-white border border-gray-200 rounded-3xl shadow-2xl p-6 h-full transition-all duration-300">
+      <div class="mb-4">
+        <h1 class="text-3xl font-bold text-gray-700 animate-pulse">📂 Welcome to College Management System</h1>
+        <p class="text-gray-500">Please select an option from the left menu.</p>
+      </div>
+      <div class="relative h-[85vh] rounded-xl overflow-hidden border border-gray-100 shadow-inner">
+        <iframe id="contentFrame" src="" class="w-full h-full rounded-xl bg-gray-50" onload="hideLoading()"></iframe>
+        <div id="loader" class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-70 text-gray-700 text-lg font-semibold">
+          Loading content...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS Scripts -->
+  <script>
+    lucide.createIcons();
+    function loadPage(page) {
+      document.getElementById("contentFrame").src = page;
+      document.getElementById("loader").style.display = 'flex';
+    }
+    function hideLoading() {
+      document.getElementById("loader").style.display = 'none';
+    }
+  </script>
+</body>
+</html>

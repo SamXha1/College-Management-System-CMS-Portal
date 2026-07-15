@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Management Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#2563eb',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-blue-100 min-h-screen flex items-start justify-center p-6">
+
+  <main class="w-full max-w-7xl">
+    <h1 class="text-4xl font-bold text-gray-800 mb-10 text-center">🎓 College Management System</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- 1. Institute -->
+       <a href="institute.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">🏢</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Institute</h2>
+        </div>
+        <p class="text-sm text-gray-500">Update institute info, address, and codes.</p>
+      </div>
+      </a>
+
+      <!-- 2. Department -->
+       <a href="department.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">🏛️</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Department</h2>
+        </div>
+        <p class="text-sm text-gray-500">Add or edit college departments.</p>
+      </div>
+      </a>
+
+      <!-- 3. Program -->
+       <a href="program.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📚</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Program</h2>
+        </div>
+        <p class="text-sm text-gray-500">Define UG/PG/Diploma programs.</p>
+      </div>
+      </a>
+
+      <!-- 4. Syllabus -->
+       <a href="syllabus.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📝</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Syllabus</h2>
+        </div>
+        <p class="text-sm text-gray-500">Assign syllabus to courses and semesters.</p>
+      </div>
+      </a>
+
+      <!-- 5. Scheme -->
+       <a href="course.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📊</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Scheme</h2>
+        </div>
+        <p class="text-sm text-gray-500">Create schemes for semesters & exams.</p>
+      </div>
+      </a>
+
+      <!-- 6. Students -->
+       <a href="student.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">🎓</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Students</h2>
+        </div>
+        <p class="text-sm text-gray-500">Enroll, update and track student data.</p>
+      </div>
+      </a>
+
+      <!-- 8. Faculty -->
+       <a href="faculty.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">👨‍🏫</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage Faculty</h2>
+        </div>
+        <p class="text-sm text-gray-500">Track and assign teaching staff roles.</p>
+      </div>
+      </a>
+
+       <!-- 8. session -->
+       <a href="session.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">👨‍🏫</span>
+          <h2 class="text-lg font-semibold text-gray-700">Manage session</h2>
+        </div>
+        <p class="text-sm text-gray-500">add and remove the session.</p>
+      </div>
+      </a>
+
+      <!-- 9. Attendance -->
+       <a href="attendance.html">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📅</span>
+          <h2 class="text-lg font-semibold text-gray-700">Attendance</h2>
+        </div>
+        <p class="text-sm text-gray-500">Mark and monitor daily attendance logs.</p>
+      </div>
+      </a>
+
+      <!-- 10. Timetable -->
+       <a href="timetable.html" >
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">🗓️</span>
+          <h2 class="text-lg font-semibold text-gray-700">Timetable</h2>
+        </div>
+        <p class="text-sm text-gray-500">Design and manage subject timetables.</p>
+      </div>
+      </a>
+
+      <!-- 11. Results -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📄</span>
+          <h2 class="text-lg font-semibold text-gray-700">Results</h2>
+        </div>
+        <p class="text-sm text-gray-500">Enter and publish exam results online.</p>
+      </div>
+
+      <!-- 12. Reports -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition-transform transform hover:scale-105">
+        <div class="flex items-center gap-4 mb-2">
+          <span class="text-blue-600 text-2xl">📈</span>
+          <h2 class="text-lg font-semibold text-gray-700">Reports</h2>
+        </div>
+        <p class="text-sm text-gray-500">Generate department & academic reports.</p>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Details Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6 min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-4xl bg-white p-8 rounded-2xl shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Student Details Form</h2>
+
+    <form class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-700 font-medium">Student ID</label>
+          <input type="text" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="STD12345" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Program Enrolled</label>
+          <select class="w-full mt-1 p-2 border border-gray-300 rounded-md">
+            <option>Select Program</option>
+            <option>B.Sc. Computer Science</option>
+            <option>B.Com</option>
+            <option>B.A.</option>
+            <option>B.Tech</option>
+          </select>
+        </div>
+
+        <!-- New Department Field -->
+        <div>
+          <label class="block text-gray-700 font-medium">Department</label>
+          <select class="w-full mt-1 p-2 border border-gray-300 rounded-md">
+            <option>Select Department</option>
+            <option>Computer Science</option>
+            <option>Commerce</option>
+            <option>Humanities</option>
+            <option>Engineering</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">First Name</label>
+          <input type="text" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="Enter your name" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Last Name</label>
+          <input type="text" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="enter your last name" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Gender</label>
+          <select class="w-full mt-1 p-2 border border-gray-300 rounded-md">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Date of Birth</label>
+          <input type="date" class="w-full mt-1 p-2 border border-gray-300 rounded-md" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Email</label>
+          <input type="email" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="e-mail" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Mobile Number</label>
+          <input type="tel" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="enter mob.no" />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium">Admission Year</label>
+          <input type="text" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="year" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-medium mt-4">Address</label>
+        <textarea rows="3" class="w-full mt-1 p-2 border border-gray-300 rounded-md" placeholder="enter your address"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-gray-700 font-medium mt-4">Upload Profile Image</label>
+        <input type="file" class="w-full mt-1 p-2 border border-gray-300 rounded-md bg-white" />
+      </div>
+
+      <!-- Single Submit Button -->
+      <div class="flex justify-center pt-6">
+        <button type="submit" class="bg-green-600 text-white px-8 py-2 rounded-md hover:bg-indigo-700">Submit</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

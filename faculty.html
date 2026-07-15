@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-8">
+
+  <!-- Header -->
+  <h1 class="text-4xl font-bold text-center mb-8">Faculty Management</h1>
+
+  <!-- Dropdowns and Buttons -->
+  <div class="flex flex-wrap items-center justify-between mb-6">
+    <div class="flex flex-wrap gap-6">
+      
+      <!-- Institute Dropdown -->
+      <div>
+        <label class="block font-semibold mb-1">Institute</label>
+        <select class="border border-gray-300 rounded px-4 py-2 w-52">
+          <option>Select Institute</option>
+          <option>Institute of Engineering</option>
+          <option>Institute of Management</option>
+          <option>Institute of Science</option>
+        </select>
+      </div>
+
+      <!-- Department Dropdown -->
+      <div>
+        <label class="block font-semibold mb-1">Department</label>
+        <select class="border border-gray-300 rounded px-4 py-2 w-52">
+          <option>Select Department</option>
+          <option>Computer Science</option>
+          <option>Mechanical</option>
+          <option>Electrical</option>
+        </select>
+      </div>
+
+      <!-- Program Dropdown -->
+      <div>
+        <label class="block font-semibold mb-1">Program</label>
+        <select class="border border-gray-300 rounded px-4 py-2 w-52">
+          <option>Select Program</option>
+          <option>B.Tech</option>
+          <option>M.Tech</option>
+          <option>PhD</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex gap-4 mt-4 sm:mt-0">
+      <button class="bg-green-600 text-white px-4 py-2 rounded font-semibold">Show Results</button>
+      <button class="bg-yellow-500 text-white px-4 py-2 rounded font-semibold">Update Selected Faculty</button>
+      <a href="faculty_form.html">
+        <button class="bg-blue-600 text-white px-4 py-2 rounded font-semibold"><a href="manage _faculty.html">+ Add Faculty</a></button>
+      </a>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-300 text-sm text-left">
+      <thead>
+        <tr class="bg-gray-200 font-semibold">
+          <th class="border px-4 py-2">Select</th>
+          <th class="border px-4 py-2">Faculty ID</th>
+          <th class="border px-4 py-2">Joining Date</th>
+          <th class="border px-4 py-2">Higher Qualification</th>
+          <th class="border px-4 py-2">Designation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hover:bg-gray-50">
+          <td class="border px-4 py-2 text-center">
+            <input type="radio" name="facultySelect">
+          </td>
+          <td class="border px-4 py-2"></td>
+          <td class="border px-4 py-2"></td>
+          <td class="border px-4 py-2"></td>
+          <td class="border px-4 py-2"></td>
+          
+        </tr>
+        <!-- Add more rows as needed -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Delete Button -->
+  <div class="mt-6 text-right">
+    <button class="bg-red-600 text-white px-4 py-2 rounded font-semibold">Delete Selected Faculty</button>
+  </div>
+
+</body>
+</html>

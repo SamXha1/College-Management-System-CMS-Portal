@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Attendance Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+
+  <div class="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">Student Attendance Form</h1>
+
+    <!-- Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div>
+        <label class="block font-semibold mb-1">Institute</label>
+        <select class="w-full border rounded px-4 py-2">
+          <option>Select Institute</option>
+          <option>Institute of Engineering</option>
+          <option>Institute of Science</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Department</label>
+        <select class="w-full border rounded px-4 py-2">
+          <option>Select Department</option>
+          <option>Computer Science</option>
+          <option>Electrical</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Program</label>
+        <select class="w-full border rounded px-4 py-2">
+          <option>Select Program</option>
+          <option>B.Tech</option>
+          <option>M.Tech</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Semester</label>
+        <select class="w-full border rounded px-4 py-2">
+          <option>Select Semester</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Subject</label>
+        <select class="w-full border rounded px-4 py-2">
+          <option>Select Subject</option>
+          <option>Data Structures</option>
+          <option>Mathematics</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Date</label>
+        <input type="date" class="w-full border rounded px-4 py-2">
+      </div>
+    </div>
+
+    <!-- Student Attendance Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full border text-sm">
+        <thead class="bg-gray-200 font-semibold">
+          <tr>
+            <th class="border px-4 py-2">Roll No</th>
+            <th class="border px-4 py-2">Student Name</th>
+            <th class="border px-4 py-2 text-center">Present</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Student rows -->
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">101</td>
+            <td class="border px-4 py-2">Anjali Patil</td>
+            <td class="border px-4 py-2 text-center">
+              <input type="checkbox" name="attendance_101" value="Present">
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">102</td>
+            <td class="border px-4 py-2">Samiksha Kshirsagar</td>
+            <td class="border px-4 py-2 text-center">
+              <input type="checkbox" name="attendance_102" value="Present">
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">103</td>
+            <td class="border px-4 py-2">Dhananjay Jaybhaye</td>
+            <td class="border px-4 py-2 text-center">
+              <input type="checkbox" name="attendance_103" value="Present">
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">104</td>
+            <td class="border px-4 py-2">Harshal Rokade</td>
+            <td class="border px-4 py-2 text-center">
+              <input type="checkbox" name="attendance_104" value="Present">
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2">105</td>
+            <td class="border px-4 py-2">Rahul Deshmukh</td>
+            <td class="border px-4 py-2 text-center">
+              <input type="checkbox" name="attendance_105" value="Present">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="text-center mt-6">
+      <button class="bg-blue-600 text-white font-semibold px-6 py-2 rounded hover:bg-blue-700">
+        Submit Attendance
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

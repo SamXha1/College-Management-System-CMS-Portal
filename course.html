@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdown Menu with Table and Buttons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+  <div class="max-w-7xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Schemes</h1>
+
+    <!-- Dropdowns -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <div>
+        <label class="block font-medium mb-1">Department</label>
+        <select class="w-full border rounded p-2">
+          <option>Select Department</option>
+          <option>Computer Science</option>
+          <option>Mechanical</option>
+          <option>Electrical</option>
+          <option>Civil</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Program</label>
+        <select class="w-full border rounded p-2">
+          <option>Select Program</option>
+          <option>B.Tech</option>
+          <option>M.Tech</option>
+          <option>BCA</option>
+          <option>MCA</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Semester</label>
+        <select class="w-full border rounded p-2">
+          <option>Select Semester</option>
+          <option>1st</option>
+          <option>2nd</option>
+          <option>3rd</option>
+          <option>4th</option>
+          <option>5th</option>
+          <option>6th</option>
+          <option>7th</option>
+          <option>8th</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-medium mb-1">Syllabus Type</label>
+        <select class="w-full border rounded p-2">
+          <option>Select Type</option>
+          <option>Regular</option>
+          <option>CBCS</option>
+          <option>Revised</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex gap-4 mb-6">
+      <a href="scheme_form.html"><button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded"><a href="course_form.html">Add Scheme</a></button></a>
+      <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold px-4 py-2 rounded">Update Selected Scheme</button>
+      <button class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded">Show Scheme</button>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto mt-6">
+      <table class="min-w-full border-collapse border border-black text-sm bg-white">
+        <thead class="bg-gray-200 text-center">
+          <tr>
+            <th rowspan="2" class="border border-black p-2">Select</th>
+            <th rowspan="2" class="border border-black p-2">Subject Code</th>
+            <th rowspan="2" class="border border-black p-2">Subject</th>
+            <th colspan="4" class="border border-black p-2">Workload</th>
+            <th colspan="4" class="border border-black p-2">Credit</th>
+            <th colspan="4" class="border border-black p-2">Marks</th>
+            <th rowspan="2" class="border border-black p-2">Total Marks</th>
+            <th rowspan="2" class="border border-black p-2">Category</th>
+          </tr>
+          <tr>
+            <th class="border border-black p-2">Lecture</th>
+            <th class="border border-black p-2">Practical</th>
+            <th class="border border-black p-2">Tutorial/Activity</th>
+            <th class="border border-black p-2">Total</th>
+            <th class="border border-black p-2">L</th>
+            <th class="border border-black p-2">P</th>
+            <th class="border border-black p-2">T/A</th>
+            <th class="border border-black p-2">Total</th>
+            <th class="border border-black p-2">Internal<br>(Theory)</th>
+            <th class="border border-black p-2">University<br>(Theory)</th>
+            <th class="border border-black p-2">Internal<br>(Practical)</th>
+            <th class="border border-black p-2">University<br>(Practical)</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          <tr>
+            <td class="border border-black p-2">
+              <input type="radio" name="rowSelect" class="accent-blue-600">
+
+            </td>
+            <td class="border border-black p-2">BEIT401T</td>
+            <td class="border border-black p-2 text-left">Discrete Mathematics and Graph Theory</td>
+            <td class="border border-black p-2">3</td>
+            <td class="border border-black p-2">0</td>
+            <td class="border border-black p-2">1</td>
+            <td class="border border-black p-2">4</td>
+            <td class="border border-black p-2">3</td>
+            <td class="border border-black p-2">0</td>
+            <td class="border border-black p-2">1</td>
+            <td class="border border-black p-2">4</td>
+            <td class="border border-black p-2">30</td>
+            <td class="border border-black p-2">70</td>
+            <td class="border border-black p-2">0</td>
+            <td class="border border-black p-2">0</td>
+            <td class="border border-black p-2">100</td>
+            <td class="border border-black p-2">BSC</td>
+          </tr>
+          <!-- You can duplicate the <tr> block for more rows -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Bottom Buttons -->
+  <div class="justify-center flex gap-4 mt-6">
+    <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded">Show Workload</button>
+    <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded">Show Marking Scheme</button>
+    <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded">Show Credits</button>
+  </div>
+</body>
+
+</html>

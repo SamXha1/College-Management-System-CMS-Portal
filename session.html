@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Academic Session Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-white p-8 rounded shadow-lg w-full max-w-3xl">
+    <h1 class="text-3xl font-bold mb-6 text-center">Academic Session Management</h1>
+
+    <!-- Add Session Form -->
+    <div class="flex gap-4 mb-6">
+      <input id="startYear" type="number" placeholder="Start Year (e.g., 2023)" class="border px-4 py-2 rounded w-1/2" />
+      <input id="endYear" type="number" placeholder="End Year (e.g., 2024)" class="border px-4 py-2 rounded w-1/2" />
+      <button onclick="addSession()" class="bg-blue-600 text-white px-4 py-2 rounded">Add Session</button>
+    </div>
+
+    <!-- Session Table -->
+    <table class="min-w-full border text-sm">
+      <thead class="bg-gray-200 font-semibold">
+        <tr>
+          <th class="border px-4 py-2">#</th>
+          <th class="border px-4 py-2">Session</th>
+          <th class="border px-4 py-2">Action</th>
+        </tr>
+      </thead>
+      <tbody id="sessionTable">
+        <!-- Sessions will appear here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    let sessionList = [];
+    let counter = 1;
+
+    function addSession() {
+      const start = document.getElementById("startYear").value;
+      const end = document.getElementById("endYear").value;
+
+      if (!start || !end || end <= start) {
+        alert("Please enter valid years (end > start).");
+        return;
+      }
+
+      const session = `${start}-${end}`;
+      sessionList.push(session);
+      renderTable();
+      document.getElementById("startYear").value = '';
+      document.getElementById("endYear").value = '';
+    }
+
+    function deleteSession(index) {
+      sessionList.splice(index, 1);
+      renderTable();
+    }
+
+    function renderTable() {
+      const tableBody = document.getElementById("sessionTable");
+      tableBody.innerHTML = "";
+
+      sessionList.forEach((session, index) => {
+        const row = `<tr class="hover:bg-gray-50">
+          <td class="border px-4 py-2 text-center">${index + 1}</td>
+          <td class="border px-4 py-2 text-center">${session}</td>
+          <td class="border px-4 py-2 text-center">
+            <button onclick="deleteSession(${index})" class="bg-red-600 text-white px-3 py-1 rounded">Delete</button>
+          </td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+  </script>
+
+</body>
+</html>

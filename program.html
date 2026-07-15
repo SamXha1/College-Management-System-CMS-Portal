@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Program List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+  <div class="max-w-6xl mx-auto bg-white p-6 rounded-xl shadow">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
+      <h1 class="text-2xl font-bold text-gray-700">Program List</h1>
+      
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <!-- Search Input -->
+        <input type="text" id="searchInput" placeholder="Search Program..." class="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" onkeyup="searchTable()" />
+
+        <!-- Add Program Button -->
+        <a href="manage_program.html">
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">+ Add Program</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200" id="programTable">
+        <thead class="bg-blue-50">
+          <tr>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">#</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Program Name</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Abbreviation</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Program Type</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Department</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Duration</th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-600">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">1</td>
+            <td class="px-4 py-2">Computer Science Engineering</td>
+            <td class="px-4 py-2">CSE</td>
+            <td class="px-4 py-2">UG</td>
+            <td class="px-4 py-2">CSE Department</td>
+            <td class="px-4 py-2">4 Years</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">2</td>
+            <td class="px-4 py-2">Information Technology</td>
+            <td class="px-4 py-2">IT</td>
+            <td class="px-4 py-2">UG</td>
+            <td class="px-4 py-2">IT Department</td>
+            <td class="px-4 py-2">4 Years</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">3</td>
+            <td class="px-4 py-2">Mechanical Engineering</td>
+            <td class="px-4 py-2">ME</td>
+            <td class="px-4 py-2">UG</td>
+            <td class="px-4 py-2">Mechanical Dept</td>
+            <td class="px-4 py-2">4 Years</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-2">4</td>
+            <td class="px-4 py-2">MBA</td>
+            <td class="px-4 py-2">MBA</td>
+            <td class="px-4 py-2">PG</td>
+            <td class="px-4 py-2">Management Dept</td>
+            <td class="px-4 py-2">2 Years</td>
+            <td class="px-4 py-2">
+              <button class="text-blue-600 hover:underline mr-3">Edit</button>
+              <button class="text-red-600 hover:underline">Delete</button>
+            </td>
+          </tr>
+
+          <!-- More rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JavaScript for Search -->
+  <script>
+    function searchTable() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#programTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
